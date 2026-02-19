@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      body {
+        margin: 0;
+      }
+      .container {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        flex-direction: row;
+      }
+      .calculator {
+        background: #c1c1c1;
+        padding: 20px;
+        width: 500px;
+        height: calc(100vh - 6vh);
+      }
+
+      .display {
+        background: #ffffff;
+        color: black;
+        font-size: 2rem;
+        border-radius: 10px;
+
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      input {
+        background: #ffffff;
+        color: black;
+        width: 100%;
+        padding: 20px;
+        font-size: 20px;
+        text-align: right;
+        border: none;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      button {
+        padding: 20px;
+        font-size: 1.2rem;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        opacity: 0.85;
+      }
+
+      .number {
+        background: #ffffff;
+        color: black;
+      }
+
+      #start {
+        background-color: #ff3b30;
+        color: white;
+        grid-column: span 2; /* makes Launch full width */
+      }
+      .pad {
+        width: 70%;
+        height: 98vh;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      img {
+        rotate: 90deg;
+        width: 300px;
+      }
+      .animate {
+        position: absolute;
+        bottom: 0;
+        animation: launch 3s ease-in forwards;
+      }
+      @keyframes launch {
+        from {
+          bottom: 0;
+        }
+        to {
+          bottom: 110%;
+        }
+      }
+
+      .timer {
+        font-size: 50px;
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <div class="calculator">
+          <div class="display">
+            <input id="input" type="text" placeholder="Code" readonly />
+          </div>
+
+          <div class="buttons">
+            <button onclick="addnumber(1)" class="number">1</button>
+            <button onclick="addnumber(2)" class="number">2</button>
+            <button onclick="addnumber(3)" class="number">3</button>
+
+            <button onclick="addnumber(4)" class="number">4</button>
+            <button onclick="addnumber(5)" class="number">5</button>
+            <button onclick="addnumber(6)" class="number">6</button>
+            <button onclick="addnumber(7)" class="number">7</button>
+
+            <button onclick="addnumber(8)" class="number">8</button>
+            <button onclick="addnumber(9)" class="number">9</button>
+            <button onclick="addnumber(0)" class="number">0</button>
+            <button onclick="start()" id="start">Launch</button>
+          </div>
+
+          <div id="time" class="timer"></div>
+        </div>
+        <div class="pad">
+          <img
+            id="img"
+            src="https://res.cloudinary.com/dgwmeeszw/image/upload/v1771480721/Missile_weapon_silhouette_side_view_free_icon-removebg-preview_tuoysf.png"
+          />
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const input = document.getElementById("input");
+      const time = document.getElementById("time");
+      const animate = document.getElementById("img");
+
+      function addnumber(num) {
+        input.value += num;
+      }
+
+      function start() {
+        let timer = 5;
+        if (input.value === "54321") {
+          const countdown = setInterval(() => {
+            timer--;
+            time.textContent = timer;
+
+            if (timer === 0) {
+              clearInterval(countdown);
+              time.textContent = "Take off";
+              animate.classList.add("animate");
+
+              setTimeout(() => {
+                location.reload();
+              }, 4000);
+            }
+          }, 1000);
+        } else {
+          alert("Wrong code");
+        }
+      }
+    </script>
+  </body>
+</html>
